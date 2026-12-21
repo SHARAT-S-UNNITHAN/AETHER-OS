@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AETHER OS
 
-## Getting Started
+> The Intelligent Engineering Operating System - a Next.js dashboard for live repository and dependency health.
 
-First, run the development server:
+AETHER OS is a self-hosted Next.js application that turns real local `git` and `npm audit` output into an at-a-glance engineering dashboard for individuals and small teams.
+
+## Features
+
+- **Dashboard** (`/dashboard`) - engineering health score built from pending changes and dependency vulnerabilities.
+- **Repositories** (`/dashboard/repositories`) - current branch, uncommitted changes, and the most recent commits.
+- **Security Center** (`/dashboard/security`) - `npm audit` findings grouped by severity with a computed threat score.
+- **JSON API** - `/api/git` and `/api/security` expose the same data for scripts and integrations.
+
+## How it works
+
+The dashboard runs on the machine that hosts the app. Server components call `git status`, `git branch`, `git log` and `npm audit --json` through `src/lib/sys.ts`, then render the results. Nothing is sent to a third party.
+
+> **Run it only on a machine and repository you trust.** The pages execute local shell commands (`git` and `npm`) in the directory where the server was started.
+
+## Tech stack
+
+- Next.js 16 (App Router, React 19, server components)
+- TypeScript
+- Tailwind CSS 4
+- Framer Motion and Lucide icons
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open <http://localhost:3000> and start the app from the repository directory you want to inspect.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## API
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Endpoint | Description |
+| --- | --- |
+| `GET /api/git` | Current branch, uncommitted changes, and 5 most recent commits |
+| `GET /api/security` | Raw `npm audit --json` output |
 
-## Learn More
+## Roadmap
 
-To learn more about Next.js, take a look at the following resources:
+The sidebar already links to planned modules - AI Terminal, Monitoring, and Team. They are not implemented yet.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## License
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT - see [LICENSE](LICENSE).
